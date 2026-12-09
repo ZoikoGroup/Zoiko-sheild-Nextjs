@@ -29,6 +29,7 @@ pipeline {
             set -e
             docker save ${APP}:latest | gzip | ssh -o StrictHostKeyChecking=no ${HOST} 'gunzip | docker load'
             ssh -o StrictHostKeyChecking=no ${HOST} "
+              set -e
               docker rm -f ${APP} 2>/dev/null || true
               docker run -d --name ${APP} --restart unless-stopped \
                 --network web \
