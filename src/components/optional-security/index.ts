@@ -1,0 +1,15 @@
+export { default as SectionEyebrow } from "./SectionEyebrow";
+export { default as OptionalSecurityHero } from "./OptionalSecurityHero";
+export { default as ContextResolverSection } from "./ContextResolverSection";
+export { default as ObjectTypesSection } from "./ObjectTypesSection";
+export { default as AddonFinderSection } from "./AddonFinderSection";
+export { default as CompatibilityCheckerSection } from "./CompatibilityCheckerSection";
+export { default as OptionalSecurityClient } from "./OptionalSecurityClient";
+export { default as PermissionsImpactSection } from "./PermissionsImpactSection";
+export { default as ActivationProvisioningSection } from "./ActivationProvisioningSection";
+export { default as CombinationBoundariesSection } from "./CombinationBoundariesSection";
+export { default as CustomerExpansionSection } from "./CustomerExpansionSection";
+export { default as PricingToolsSection } from "./PricingToolsSection";
+export { default as TrustProcurementSection } from "./TrustProcurementSection";
+export { default as AddonFaqSection } from "./AddonFaqSection";
+export { default as ExtensionsCtaSection } from "./ExtensionsCtaSection";
