@@ -1,0 +1,15 @@
+export { PricingHeroSection } from "./PricingHeroSection";
+export { ChooseYourPathSection } from "./ChooseYourPathSection";
+export { PlansAtAGlanceSection } from "./PlansAtAGlanceSection";
+export { CostFactorsSection } from "./CostFactorsSection";
+export { PlatformFoundationsSection } from "./PlatformFoundationsSection";
+export { AddOnsExpansionSection } from "./AddOnsExpansionSection";
+export { EnterpriseSection } from "./EnterpriseSection";
+export { OrganizationTypeSection } from "./OrganizationTypeSection";
+export { PricingToolsSection } from "./PricingToolsSection";
+export { ValueTotalCostSection } from "./ValueTotalCostSection";
+export { HowBuyingWorksSection } from "./HowBuyingWorksSection";
+export { CommercialTransparencySection } from "./CommercialTransparencySection";
+export { TrustProofSection } from "./TrustProofSection";
+export { PricingFaqSection } from "./PricingFaqSection";
+export { GetStartedSection } from "./GetStartedSection";
