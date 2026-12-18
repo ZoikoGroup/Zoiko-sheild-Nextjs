@@ -1,0 +1,13 @@
+export { HeroSection } from "./HeroSection";
+export { TaxonomySection } from "./TaxonomySection";
+export { DomainsSection } from "./DomainsSection";
+export { JourneysSection } from "./JourneysSection";
+export { FeatureFinderSection } from "./FeatureFinderSection";
+export { GovernedResponseSection } from "./GovernedResponseSection";
+export { AiGovernanceSection } from "./AiGovernanceSection";
+export { IntegrationsSection } from "./IntegrationsSection";
+export { GovernanceReportingSection } from "./GovernanceReportingSection";
+export { ConditionalSection } from "./ConditionalSection";
+export { TrustSection } from "./TrustSection";
+export { FaqSection } from "./FaqSection";
+export { FinalCtaSection } from "./FinalCtaSection";

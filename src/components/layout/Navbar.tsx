@@ -641,7 +641,7 @@ export const Navbar: React.FC = () => {
                       </Link>
 
                       <Link
-                        href="/pricing-features"
+                        href="/features"
                         onClick={closeMenu}
                         className="bg-[#EFECE3] hover:bg-[#E8E4D8] p-3.5 rounded-2xl border border-[#00000000] transition-all flex items-start gap-3 group/item"
                       >
@@ -835,7 +835,7 @@ export const Navbar: React.FC = () => {
                       </Link>
 
                       <Link
-                        href="/pricing/managed-service-providers"
+                        href="/managed-service-providers"
                         onClick={closeMenu}
                         className="bg-[#EFECE3] hover:bg-[#E8E4D8] p-3.5 rounded-2xl border border-[#00000000] transition-all flex items-start gap-3 group/item"
                       >
@@ -853,7 +853,7 @@ export const Navbar: React.FC = () => {
                       </Link>
 
                       <Link
-                        href="/pricing/government-regulated"
+                        href="/government-regulated"
                         onClick={closeMenu}
                         className="bg-[#EFECE3] hover:bg-[#E8E4D8] p-3.5 rounded-2xl border border-[#00000000] transition-all flex items-start gap-3 group/item"
                       >
