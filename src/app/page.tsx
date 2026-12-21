@@ -36,9 +36,6 @@ import {
   Search,
   Zap,
   AlertTriangle,
-  Sparkles,
-  UserCheck,
-  BarChart3,
 } from "lucide-react";
 
 export default function HomePage() {
@@ -54,175 +51,50 @@ export default function HomePage() {
         {/* ============================================ */}
         {/* SECTION 1: HERO */}
         {/* ============================================ */}
-        <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-16">
-          {/* Mobile Ambient Radial Glow */}
-          <div className="lg:hidden absolute top-0 inset-x-0 h-96 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-rose-200/30 via-transparent to-transparent pointer-events-none" />
+        <section className="relative w-full overflow-hidden bg-[#050E1A] text-white">
+          {/* Background image (shield on the right) */}
+          <Image
+            src="/images/home/hero-shield-banner.webp"
+            alt=""
+            aria-hidden="true"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[75%_center] lg:object-right"
+          />
+          {/* Left-side darkening so the copy stays legible on narrow screens */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#050E1A]/90 via-[#050E1A]/60 to-transparent lg:from-[#050E1A]/40 lg:via-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050E1A]/70 via-transparent to-transparent lg:hidden" />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative">
-            {/* Left Column */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="flex items-center gap-2">
-                <span className="h-[1.5px] w-5 bg-[#C53B3B]" />
-                <span className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#C53B3B] font-mono">
-                  GOVERNED AI SECURITY PLATFORM
-                </span>
-              </div>
-
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#151B28] tracking-tight leading-[1.15] lg:leading-[1.12]">
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[560px] sm:min-h-[620px] lg:min-h-[660px] flex items-center py-20 lg:py-28">
+            <div className="max-w-[560px] space-y-6 lg:space-y-7">
+              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-white tracking-tight leading-[1.08]">
                 Defensible <br />
                 cybersecurity for <br />
-                <span className="text-[#C53B3B]">regulated</span> digital <br />
+                <span className="text-[#D9412E]">regulated</span> digital{" "}
+                <br className="hidden sm:block" />
                 operations.
               </h1>
 
-              <p className="text-sm sm:text-base lg:text-lg text-[#151B28]/70 max-w-[505px] leading-relaxed">
-                Threat defense, control assurance, and evidence you can trace to
-                its source — connected across the security tools you already
-                run.
+              <p className="text-base lg:text-lg text-white/85 leading-relaxed">
+                Threat defence, control assurance, and audit-ready evidence
               </p>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1 max-w-md sm:max-w-none">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-6 pt-4 max-w-md sm:max-w-none">
                 <button
                   onClick={() => setDemoOpen(true)}
-                  className="bg-[#C53B3B] hover:bg-[#A91D22] text-white px-7 py-3.5 rounded-xl font-semibold text-sm shadow-md hover:shadow-lg transition-all text-center"
+                  className="inline-flex items-center justify-center gap-2 bg-[#D9412E] hover:bg-[#B93524] text-white px-7 py-4 rounded-md font-semibold text-base shadow-md hover:shadow-lg transition-all"
                 >
                   Book a Demo
+                  <ArrowRight className="w-4 h-4" />
                 </button>
 
-                <Link href="/dashboard" className="w-full sm:w-auto">
-                  <button className="w-full sm:w-auto bg-transparent hover:bg-white/60 text-[#151B28] border border-[#151B28]/30 hover:border-[#151B28] px-7 py-3.5 rounded-xl font-semibold text-sm transition-all text-center">
-                    Explore the Platform
-                  </button>
+                <Link
+                  href="/dashboard"
+                  className="inline-flex items-center justify-center bg-transparent hover:bg-white/10 text-white border border-white/70 hover:border-white px-7 py-4 rounded-md font-semibold text-base transition-all"
+                >
+                  Explore the Platform
                 </Link>
-              </div>
-            </div>
-
-            {/* Right Visual Image Desktop Only */}
-            <div className="hidden lg:flex lg:col-span-6 relative w-full justify-center">
-              <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-zoiko-border bg-white group">
-                <Image
-                  src="/images/hero.png"
-                  alt="ZoikoShield Governed AI Security Platform"
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover"
-                  priority
-                />
-              </div>
-            </div>
-
-            {/* Right Mobile Live Evidence Pipeline Card */}
-            <div className="block lg:hidden w-full pt-4">
-              <div className="bg-[#0B181E] rounded-3xl p-5 border border-gray-800 shadow-2xl text-white space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-gray-800/80">
-                  <span className="text-[10px] font-mono font-bold text-gray-400 tracking-wider uppercase">
-                    LIVE EVIDENCE PIPELINE
-                  </span>
-                  <span className="text-emerald-400 font-mono text-[10px] font-bold flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                    ● STREAMING
-                  </span>
-                </div>
-
-                <div className="space-y-2 font-sans text-xs">
-                  <div className="bg-[#11242C] p-3 rounded-xl border border-gray-800 flex items-center gap-3">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
-                    <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
-                      <Activity className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="font-bold text-white text-xs">
-                        Threat Signals
-                      </div>
-                      <div className="text-[10px] text-gray-400">
-                        Telemetry ingested from your existing stack
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="bg-[#11242C] p-3 rounded-xl border border-gray-800 flex items-center gap-3">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
-                    <div className="w-8 h-8 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0">
-                      <Sparkles className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="font-bold text-white text-xs">
-                        AI Intelligence
-                      </div>
-                      <div className="text-[10px] text-gray-400">
-                        Correlated, scored, and prioritized
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="bg-[#11242C] p-3 rounded-xl border border-gray-800 flex items-center gap-3">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
-                    <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
-                      <UserCheck className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="font-bold text-white text-xs">
-                        Human Approval
-                      </div>
-                      <div className="text-[10px] text-gray-400">
-                        Analyst authorizes remediation action
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="bg-[#11242C] p-3 rounded-xl border border-gray-800 flex items-center gap-3">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
-                    <div className="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center shrink-0">
-                      <FileText className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="font-bold text-white text-xs">
-                        Evidence
-                      </div>
-                      <div className="text-[10px] text-gray-400">
-                        Immutable, cryptographically hashed
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="bg-[#11242C] p-3 rounded-xl border border-gray-800 flex items-center gap-3">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
-                    <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center shrink-0">
-                      <Shield className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="font-bold text-white text-xs">
-                        Compliance
-                      </div>
-                      <div className="text-[10px] text-gray-400">
-                        Mapped to SOC 2, ISO 27001, HIPAA
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="bg-[#11242C] p-3 rounded-xl border border-gray-800 flex items-center gap-3">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
-                    <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
-                      <BarChart3 className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="font-bold text-white text-xs">
-                        Executive Reporting
-                      </div>
-                      <div className="text-[10px] text-gray-400">
-                        Board-ready, defensible proof
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-2 border-t border-gray-800/80 text-[10px] font-mono text-emerald-400 text-center tracking-tight">
-                  AUDIT_EVENT{" "}
-                  <span className="text-white font-bold">0xA89F2B</span> ·
-                  CONTROL <span className="text-white font-bold">AC-2</span> ·
-                  STATUS{" "}
-                  <span className="text-emerald-400 font-bold">VERIFIED_</span>
-                </div>
               </div>
             </div>
           </div>
