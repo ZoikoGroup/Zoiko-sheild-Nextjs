@@ -47,6 +47,8 @@ type MenuKey =
   | "resources"
   | "company";
 
+const PLATFORM_LOGIN_URL = "https://app.zoikoshield.com/login";
+
 export const Navbar: React.FC = () => {
   const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
   const pathname = usePathname();
@@ -110,12 +112,13 @@ export const Navbar: React.FC = () => {
 
           {/* Mobile Right Action Bar: Sign In + Book a Demo Button */}
           <div className="flex lg:hidden items-center gap-4">
-            <Link
-              href="/sign-in"
+            <a
+              href={PLATFORM_LOGIN_URL}
+              onClick={closeMenu}
               className="text-sm font-semibold text-[#151B28] hover:text-[#C53B3B] transition-colors"
             >
               Sign In
-            </Link>
+            </a>
             <Link
               href="/book-a-demo"
               className="bg-[#C53B3B] hover:bg-[#A91D22] text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold shadow-md hover:shadow-lg transition-all"
@@ -1150,13 +1153,13 @@ export const Navbar: React.FC = () => {
               <ArrowUpRight className="w-3.5 h-3.5 text-zoiko-dark/50" />
             </Link>
 
-            <Link
-              href="/sign-in"
+            <a
+              href={PLATFORM_LOGIN_URL}
               onClick={closeMenu}
               className="hover:text-zoiko-primary transition-colors"
             >
               Sign in
-            </Link>
+            </a>
 
             <Link
               href="/book-a-demo"
