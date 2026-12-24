@@ -51,7 +51,7 @@ export default function HomePage() {
         {/* ============================================ */}
         {/* SECTION 1: HERO */}
         {/* ============================================ */}
-        <section className="relative w-full overflow-hidden bg-[#050E1A] text-white">
+        <section className="relative isolate w-full overflow-hidden bg-[#00243A] text-white">
           {/* Background image (shield on the right) */}
           <Image
             src="/images/home/hero-shield-banner.webp"
@@ -62,36 +62,36 @@ export default function HomePage() {
             sizes="100vw"
             className="object-cover object-[75%_center] lg:object-right"
           />
-          {/* Left-side darkening so the copy stays legible on narrow screens */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#050E1A]/90 via-[#050E1A]/60 to-transparent lg:from-[#050E1A]/40 lg:via-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050E1A]/70 via-transparent to-transparent lg:hidden" />
+          {/* Lifts the image's near-black areas to the brand navy without dulling the shield */}
+          <div className="absolute inset-0 bg-[#00243A] mix-blend-lighten" />
+          {/* Keeps the copy legible where it overlaps the shield on narrow screens */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#00243A]/95 via-[#00243A]/75 to-[#00243A]/20 lg:hidden" />
 
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[560px] sm:min-h-[620px] lg:min-h-[660px] flex items-center py-20 lg:py-28">
-            <div className="max-w-[560px] space-y-6 lg:space-y-7">
-              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-white tracking-tight leading-[1.08]">
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[560px] sm:min-h-[620px] lg:min-h-[680px] flex items-center py-20">
+            <div className="max-w-[620px] space-y-6">
+              <h1 className="text-4xl sm:text-5xl lg:text-[60px] xl:text-[68px] font-bold text-white tracking-tight leading-[1.08]">
                 Defensible <br />
                 cybersecurity for <br />
-                <span className="text-[#D9412E]">regulated</span> digital{" "}
+                <span className="text-[#FB9589]">regulated</span> digital{" "}
                 <br className="hidden sm:block" />
                 operations.
               </h1>
 
-              <p className="text-base lg:text-lg text-white/85 leading-relaxed">
-                Threat defence, control assurance, and audit-ready evidence
+              <p className="text-base lg:text-xl text-white leading-relaxed">
+                Threat defense, control assurance, and audit-ready evidence.
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-6 pt-4 max-w-md sm:max-w-none">
                 <button
                   onClick={() => setDemoOpen(true)}
-                  className="inline-flex items-center justify-center gap-2 bg-[#D9412E] hover:bg-[#B93524] text-white px-7 py-4 rounded-md font-semibold text-base shadow-md hover:shadow-lg transition-all"
+                  className="inline-flex items-center justify-center bg-[#AA2128] hover:bg-[#8A1A1F] text-white px-8 py-3.5 rounded-lg font-semibold text-base shadow-md hover:shadow-lg transition-all"
                 >
                   Book a Demo
-                  <ArrowRight className="w-4 h-4" />
                 </button>
 
                 <Link
                   href="/dashboard"
-                  className="inline-flex items-center justify-center bg-transparent hover:bg-white/10 text-white border border-white/70 hover:border-white px-7 py-4 rounded-md font-semibold text-base transition-all"
+                  className="inline-flex items-center justify-center bg-transparent hover:bg-white/10 text-white border-2 border-white px-8 py-3 rounded-lg font-semibold text-base transition-all"
                 >
                   Explore the Platform
                 </Link>
