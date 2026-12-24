@@ -4,9 +4,13 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ZoikoLogo } from "@/components/common/ZoikoLogo";
+import { SiteSearch } from "@/components/layout/SiteSearch";
 import {
   ChevronDown,
-  ArrowUpRight,
+  Activity,
+  Check,
+  Globe,
+  Headphones,
   ShieldCheck,
   Layers,
   CheckCircle2,
@@ -49,6 +53,14 @@ type MenuKey =
 
 const PLATFORM_LOGIN_URL = "https://app.zoikoshield.com/login";
 
+const UTILITY_LINKS = [
+  { href: "/trust-center", label: "Trust Center", Icon: Shield, desktopOnly: false },
+  { href: "/system-status", label: "System Status", Icon: Activity, desktopOnly: false },
+  { href: "/developers-documentation", label: "Documentation", Icon: FileText, desktopOnly: true },
+  { href: "/partners", label: "Partners", Icon: Users, desktopOnly: true },
+  { href: "/support-center", label: "Support", Icon: Headphones, desktopOnly: false },
+];
+
 export const Navbar: React.FC = () => {
   const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
   const pathname = usePathname();
@@ -64,46 +76,63 @@ export const Navbar: React.FC = () => {
   return (
     <header className="fixed top-0 z-50 w-full shadow-sm">
       {/* 1. Top Utility Header Bar */}
-      <div className="bg-[#0B181E] lg:bg-[#F5F2EB] border-b border-gray-800 lg:border-[#F3F4F6] text-xs text-gray-300 lg:text-zoiko-dark/70 py-1.5 px-3 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex items-center justify-between lg:justify-end gap-2 lg:gap-6 font-medium">
+      <div className="bg-[#093A4B] text-white">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-8 py-1 lg:py-0 flex items-center justify-between lg:justify-end gap-2 font-medium">
           {/* Mobile Only Compliance Badges */}
-          <div className="lg:hidden text-[10px] font-mono text-cyan-400 font-bold flex items-center gap-1">
+          <div className="lg:hidden text-[10px] font-mono text-cyan-300 font-bold flex items-center gap-1">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             <span>SOC 2 Type II · ISO 27001 · HIPAA-Ready</span>
           </div>
 
-          <div className="flex items-center gap-3 lg:gap-6 text-[11px] lg:text-xs">
-            <Link
-              href="/trust-center"
-              onClick={closeMenu}
-              className="hover:text-zoiko-primary transition-colors flex items-center gap-1"
-            >
-              <ShieldCheck className="w-3.5 h-3.5 hidden lg:inline text-zoiko-dark/60" />
-              <span>Trust Center</span>
-            </Link>
+          <div className="flex items-center gap-3 lg:gap-7 text-[11px] lg:text-[13px]">
+            {UTILITY_LINKS.map(({ href, label, Icon, desktopOnly }) => (
+              <Link
+                key={href}
+                href={href}
+                onClick={closeMenu}
+                className={`${desktopOnly ? "hidden lg:flex" : "flex"} items-center gap-1.5 text-white hover:text-[#FB9589] transition-colors`}
+              >
+                <Icon aria-hidden="true" className="w-4 h-4 hidden lg:inline" />
+                <span>{label}</span>
+              </Link>
+            ))}
 
-            <Link
-              href="/system-status"
-              onClick={closeMenu}
-              className="hover:text-zoiko-primary transition-colors flex items-center gap-0.5"
-            >
-              <span>System Status</span>
-              <ArrowUpRight className="w-3 h-3 text-gray-400 lg:text-zoiko-dark/50" />
-            </Link>
-
-            <Link
-              href="/support-center"
-              onClick={closeMenu}
-              className="hover:text-zoiko-primary transition-colors"
-            >
-              Support
-            </Link>
+            <div className="hidden lg:flex items-center gap-3">
+              {/* English is the only published language today */}
+              <details
+                className="relative group/lang"
+                onMouseLeave={(e) => e.currentTarget.removeAttribute("open")}
+              >
+                <summary className="flex items-center gap-1.5 cursor-pointer list-none [&::-webkit-details-marker]:hidden hover:text-[#FB9589] transition-colors">
+                  <Globe aria-hidden="true" className="w-4 h-4" />
+                  <span>English</span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="w-3.5 h-3.5 transition-transform group-open/lang:rotate-180"
+                  />
+                </summary>
+                <div className="absolute right-0 top-full pt-1.5 z-10">
+                  <div className="flex items-center justify-between gap-6 rounded-lg bg-white px-4 py-2 text-[#020818] shadow-xl">
+                    <span>English</span>
+                    <Check aria-label="Selected" className="w-3.5 h-3.5 text-[#A52227]" />
+                  </div>
+                </div>
+              </details>
+              <span aria-hidden="true" className="h-4 w-px bg-white/60" />
+              <a
+                href={PLATFORM_LOGIN_URL}
+                onClick={closeMenu}
+                className="hover:text-[#FB9589] transition-colors"
+              >
+                Sign in
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
       {/* 2. Main Navigation Bar */}
-      <div className="bg-zoiko-beige/95 backdrop-blur-md border-b border-zoiko-border">
+      <div className="bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           {/* Logo */}
           <Link href="/" onClick={closeMenu} className="flex items-center">
@@ -115,20 +144,20 @@ export const Navbar: React.FC = () => {
             <a
               href={PLATFORM_LOGIN_URL}
               onClick={closeMenu}
-              className="text-sm font-semibold text-[#151B28] hover:text-[#C53B3B] transition-colors"
+              className="text-sm font-semibold text-[#020818] hover:text-[#A52227] transition-colors"
             >
               Sign In
             </a>
             <Link
               href="/book-a-demo"
-              className="bg-[#C53B3B] hover:bg-[#A91D22] text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold shadow-md hover:shadow-lg transition-all"
+              className="bg-[#A52227] hover:bg-[#8A1A1F] text-white px-4 py-2 rounded-md text-xs sm:text-sm font-semibold shadow-md hover:shadow-lg transition-all"
             >
               Book a Demo
             </Link>
           </div>
 
           {/* Navigation Links with Mega-Menu Dropdowns */}
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-zoiko-dark/80">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-8 text-sm xl:text-[15px] font-medium text-[#020818]">
             {/* ========================================= */}
             {/* 1. PLATFORM DROPDOWN */}
             {/* ========================================= */}
@@ -140,7 +169,7 @@ export const Navbar: React.FC = () => {
               <button className="flex items-center gap-1 hover:text-zoiko-primary py-4 transition-colors focus:outline-none font-semibold">
                 <span>Platform</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 opacity-60 transition-transform duration-200 ${
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     openMenu === "platform" ? "rotate-180" : ""
                   }`}
                 />
@@ -298,127 +327,7 @@ export const Navbar: React.FC = () => {
             </div>
 
             {/* ========================================= */}
-            {/* 2. SERVICES DROPDOWN */}
-            {/* ========================================= */}
-            <div
-              className="relative"
-              onMouseEnter={() => setOpenMenu("services")}
-              onMouseLeave={() => setOpenMenu(null)}
-            >
-              <button className="flex items-center gap-1 hover:text-zoiko-primary py-4 transition-colors focus:outline-none font-semibold">
-                <span>Services</span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 opacity-60 transition-transform duration-200 ${
-                    openMenu === "services" ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-
-              <div
-                className={`absolute top-full left-0 pt-2 w-[900px] -translate-x-16 animate-fadeIn ${
-                  openMenu === "services" ? "block" : "hidden"
-                }`}
-              >
-                <div className="bg-white rounded-3xl shadow-2xl border border-zoiko-border p-6 space-y-4">
-                  <div className="text-xs font-bold text-[#151B28] pb-3 border-b border-[#00000000]">
-                    Three ways to start. One governed operating model.
-                  </div>
-
-                  {/* Top 3 Cards Row */}
-                  <div className="grid grid-cols-3 gap-4">
-                    {/* Managed Defense */}
-                    <div className="bg-[#F6F4EE] p-5 rounded-2xl border border-[#00000000] space-y-3 flex flex-col justify-between">
-                      <div className="space-y-2">
-                        <div className="w-8 h-8 rounded-xl bg-white text-[#2C6E63] border border-zoiko-border/50 flex items-center justify-center">
-                          <Shield className="w-4 h-4" />
-                        </div>
-                        <h4 className="text-sm font-bold text-[#151B28]">
-                          Managed Defense
-                        </h4>
-                        <p className="text-xs text-[#151B28]/60 leading-relaxed">
-                          Managed detection, investigation, and governed
-                          response with evidence linked to material decisions.
-                        </p>
-                      </div>
-
-                      <Link href="/managed-defense" onClick={closeMenu}>
-                        <button className="w-full bg-[#0E2C38] hover:bg-[#153e4f] text-white py-2 px-4 rounded-xl text-xs font-bold transition-colors">
-                          Explore Managed Defense
-                        </button>
-                      </Link>
-                    </div>
-
-                    {/* Continuous Assurance */}
-                    <div className="bg-[#F6F4EE] p-5 rounded-2xl border border-[#00000000] space-y-3 flex flex-col justify-between">
-                      <div className="space-y-2">
-                        <div className="w-8 h-8 rounded-xl bg-white text-[#2C6E63] border border-zoiko-border/50 flex items-center justify-center">
-                          <CheckCircle2 className="w-4 h-4 text-[#2C6E63]" />
-                        </div>
-                        <h4 className="text-sm font-bold text-[#151B28]">
-                          Continuous Assurance
-                        </h4>
-                        <p className="text-xs text-[#151B28]/60 leading-relaxed">
-                          Control monitoring, evidence operations, assessment
-                          workflows, and auditor access.
-                        </p>
-                      </div>
-
-                      <Link href="/continuous-assurance" onClick={closeMenu}>
-                        <button className="w-full bg-[#0E2C38] hover:bg-[#153e4f] text-white py-2 px-4 rounded-xl text-xs font-bold transition-colors">
-                          Explore Continuous Assurance
-                        </button>
-                      </Link>
-                    </div>
-
-                    {/* vCISO & Advisory */}
-                    <div className="bg-[#F6F4EE] p-5 rounded-2xl border border-[#00000000] space-y-3 flex flex-col justify-between">
-                      <div className="space-y-2">
-                        <div className="w-8 h-8 rounded-xl bg-white text-[#2C6E63] border border-zoiko-border/50 flex items-center justify-center">
-                          <ShieldCheck className="w-4 h-4 text-[#2C6E63]" />
-                        </div>
-                        <h4 className="text-sm font-bold text-[#151B28]">
-                          vCISO & Advisory
-                        </h4>
-                        <p className="text-xs text-[#151B28]/60 leading-relaxed">
-                          Structured security-leadership support with named
-                          scope, cadence, evidence and clear customer authority.
-                        </p>
-                      </div>
-
-                      <Link href="/vciso-advisory" onClick={closeMenu}>
-                        <button className="w-full bg-[#0E2C38] hover:bg-[#153e4f] text-white py-2 px-4 rounded-xl text-xs font-bold transition-colors">
-                          Explore vCISO & Advisory
-                        </button>
-                      </Link>
-                    </div>
-                  </div>
-
-                  {/* Bottom Full-Width Card */}
-                  <Link
-                    href="/compare-starting-paths"
-                    onClick={closeMenu}
-                    className="block bg-[#F6F4EE] hover:bg-[#EFECE3] p-4 rounded-2xl border border-[#00000000] transition-all group/item"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-xl bg-white text-[#2C6E63] border border-zoiko-border/50 flex items-center justify-center shrink-0 group-hover/item:text-[#C53B3B]">
-                        <ArrowRightLeft className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="text-xs font-bold text-[#151B28] group-hover/item:text-[#C53B3B]">
-                          Compare starting paths
-                        </div>
-                        <p className="text-[11px] text-[#151B28]/60 mt-0.5">
-                          Buyer fit, scope, dependencies, and expansion path.
-                        </p>
-                      </div>
-                    </div>
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {/* ========================================= */}
-            {/* 3. SOLUTIONS DROPDOWN */}
+            {/* 2. SOLUTIONS DROPDOWN */}
             {/* ========================================= */}
             <div
               className="relative"
@@ -428,7 +337,7 @@ export const Navbar: React.FC = () => {
               <button className="flex items-center gap-1 hover:text-zoiko-primary py-4 transition-colors focus:outline-none font-semibold">
                 <span>Solutions</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 opacity-60 transition-transform duration-200 ${
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     openMenu === "solutions" ? "rotate-180" : ""
                   }`}
                 />
@@ -572,6 +481,126 @@ export const Navbar: React.FC = () => {
             </div>
 
             {/* ========================================= */}
+            {/* 3. SERVICES DROPDOWN */}
+            {/* ========================================= */}
+            <div
+              className="relative"
+              onMouseEnter={() => setOpenMenu("services")}
+              onMouseLeave={() => setOpenMenu(null)}
+            >
+              <button className="flex items-center gap-1 hover:text-zoiko-primary py-4 transition-colors focus:outline-none font-semibold">
+                <span>Services</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    openMenu === "services" ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              <div
+                className={`absolute top-full left-0 pt-2 w-[900px] -translate-x-[250px] animate-fadeIn ${
+                  openMenu === "services" ? "block" : "hidden"
+                }`}
+              >
+                <div className="bg-white rounded-3xl shadow-2xl border border-zoiko-border p-6 space-y-4">
+                  <div className="text-xs font-bold text-[#151B28] pb-3 border-b border-[#00000000]">
+                    Three ways to start. One governed operating model.
+                  </div>
+
+                  {/* Top 3 Cards Row */}
+                  <div className="grid grid-cols-3 gap-4">
+                    {/* Managed Defense */}
+                    <div className="bg-[#F6F4EE] p-5 rounded-2xl border border-[#00000000] space-y-3 flex flex-col justify-between">
+                      <div className="space-y-2">
+                        <div className="w-8 h-8 rounded-xl bg-white text-[#2C6E63] border border-zoiko-border/50 flex items-center justify-center">
+                          <Shield className="w-4 h-4" />
+                        </div>
+                        <h4 className="text-sm font-bold text-[#151B28]">
+                          Managed Defense
+                        </h4>
+                        <p className="text-xs text-[#151B28]/60 leading-relaxed">
+                          Managed detection, investigation, and governed
+                          response with evidence linked to material decisions.
+                        </p>
+                      </div>
+
+                      <Link href="/managed-defense" onClick={closeMenu}>
+                        <button className="w-full bg-[#0E2C38] hover:bg-[#153e4f] text-white py-2 px-4 rounded-xl text-xs font-bold transition-colors">
+                          Explore Managed Defense
+                        </button>
+                      </Link>
+                    </div>
+
+                    {/* Continuous Assurance */}
+                    <div className="bg-[#F6F4EE] p-5 rounded-2xl border border-[#00000000] space-y-3 flex flex-col justify-between">
+                      <div className="space-y-2">
+                        <div className="w-8 h-8 rounded-xl bg-white text-[#2C6E63] border border-zoiko-border/50 flex items-center justify-center">
+                          <CheckCircle2 className="w-4 h-4 text-[#2C6E63]" />
+                        </div>
+                        <h4 className="text-sm font-bold text-[#151B28]">
+                          Continuous Assurance
+                        </h4>
+                        <p className="text-xs text-[#151B28]/60 leading-relaxed">
+                          Control monitoring, evidence operations, assessment
+                          workflows, and auditor access.
+                        </p>
+                      </div>
+
+                      <Link href="/continuous-assurance" onClick={closeMenu}>
+                        <button className="w-full bg-[#0E2C38] hover:bg-[#153e4f] text-white py-2 px-4 rounded-xl text-xs font-bold transition-colors">
+                          Explore Continuous Assurance
+                        </button>
+                      </Link>
+                    </div>
+
+                    {/* vCISO & Advisory */}
+                    <div className="bg-[#F6F4EE] p-5 rounded-2xl border border-[#00000000] space-y-3 flex flex-col justify-between">
+                      <div className="space-y-2">
+                        <div className="w-8 h-8 rounded-xl bg-white text-[#2C6E63] border border-zoiko-border/50 flex items-center justify-center">
+                          <ShieldCheck className="w-4 h-4 text-[#2C6E63]" />
+                        </div>
+                        <h4 className="text-sm font-bold text-[#151B28]">
+                          vCISO & Advisory
+                        </h4>
+                        <p className="text-xs text-[#151B28]/60 leading-relaxed">
+                          Structured security-leadership support with named
+                          scope, cadence, evidence and clear customer authority.
+                        </p>
+                      </div>
+
+                      <Link href="/vciso-advisory" onClick={closeMenu}>
+                        <button className="w-full bg-[#0E2C38] hover:bg-[#153e4f] text-white py-2 px-4 rounded-xl text-xs font-bold transition-colors">
+                          Explore vCISO & Advisory
+                        </button>
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Bottom Full-Width Card */}
+                  <Link
+                    href="/compare-starting-paths"
+                    onClick={closeMenu}
+                    className="block bg-[#F6F4EE] hover:bg-[#EFECE3] p-4 rounded-2xl border border-[#00000000] transition-all group/item"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-xl bg-white text-[#2C6E63] border border-zoiko-border/50 flex items-center justify-center shrink-0 group-hover/item:text-[#C53B3B]">
+                        <ArrowRightLeft className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <div className="text-xs font-bold text-[#151B28] group-hover/item:text-[#C53B3B]">
+                          Compare starting paths
+                        </div>
+                        <p className="text-[11px] text-[#151B28]/60 mt-0.5">
+                          Buyer fit, scope, dependencies, and expansion path.
+                        </p>
+                      </div>
+                    </div>
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* ========================================= */}
             {/* 4. PLANS & PRICING DROPDOWN (NEW) */}
             {/* ========================================= */}
             <div
@@ -588,14 +617,14 @@ export const Navbar: React.FC = () => {
               >
                 <span>Plans & Pricing</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 opacity-60 transition-transform duration-200 ${
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     openMenu === "pricing" ? "rotate-180" : ""
                   }`}
                 />
               </button>
 
               <div
-                className={`absolute top-full left-0 pt-2 w-[1000px] -translate-x-[380px] animate-fadeIn ${
+                className={`absolute top-full left-0 pt-2 w-[1000px] -translate-x-[440px] animate-fadeIn ${
                   openMenu === "pricing" ? "block" : "hidden"
                 }`}
               >
@@ -889,14 +918,14 @@ export const Navbar: React.FC = () => {
               <button className="flex items-center gap-1 hover:text-zoiko-primary py-4 transition-colors focus:outline-none font-semibold">
                 <span>Resources</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 opacity-60 transition-transform duration-200 ${
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     openMenu === "resources" ? "rotate-180" : ""
                   }`}
                 />
               </button>
 
               <div
-                className={`absolute top-full left-0 pt-2 w-[720px] -translate-x-32 animate-fadeIn ${
+                className={`absolute top-full left-0 pt-2 w-[720px] -translate-x-[306px] animate-fadeIn ${
                   openMenu === "resources" ? "block" : "hidden"
                 }`}
               >
@@ -1030,14 +1059,14 @@ export const Navbar: React.FC = () => {
               <button className="flex items-center gap-1 hover:text-zoiko-primary py-4 transition-colors focus:outline-none font-semibold">
                 <span>Company</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 opacity-60 transition-transform duration-200 ${
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     openMenu === "company" ? "rotate-180" : ""
                   }`}
                 />
               </button>
 
               <div
-                className={`absolute top-full left-0 pt-2 w-[680px] -translate-x-48 animate-fadeIn ${
+                className={`absolute top-full left-0 pt-2 w-[680px] -translate-x-[375px] animate-fadeIn ${
                   openMenu === "company" ? "block" : "hidden"
                 }`}
               >
@@ -1143,27 +1172,13 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Right Action Items */}
-          <div className="hidden lg:flex items-center gap-5 text-sm font-medium text-zoiko-dark">
-            <Link
-              href="/developers-documentation"
-              onClick={closeMenu}
-              className="hover:text-zoiko-primary transition-colors flex items-center gap-1"
-            >
-              <span>Docs</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-zoiko-dark/50" />
-            </Link>
-
-            <a
-              href={PLATFORM_LOGIN_URL}
-              onClick={closeMenu}
-              className="hover:text-zoiko-primary transition-colors"
-            >
-              Sign in
-            </a>
-
+          <div className="hidden lg:flex items-center gap-4">
+            <SiteSearch />
+            <span aria-hidden="true" className="h-6 w-px bg-[#020818]" />
             <Link
               href="/book-a-demo"
-              className="bg-[#C53B3B] hover:bg-[#A91D22] text-white px-5 py-2 rounded-xl text-sm font-semibold shadow-sm transition-all duration-200 hover:shadow-md hover:scale-[1.02] active:scale-[0.98]"
+              onClick={closeMenu}
+              className="bg-[#A52227] hover:bg-[#8A1A1F] text-white px-5 py-2.5 rounded-md text-sm font-semibold whitespace-nowrap transition-colors"
             >
               Book a Demo
             </Link>
