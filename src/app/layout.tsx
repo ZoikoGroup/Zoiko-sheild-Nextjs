@@ -37,6 +37,9 @@ export const metadata: Metadata = {
     shortcut: ["/images/favicon.png"],
     apple: [{ url: "/images/favicon.png" }],
   },
+  verification: {
+    google: "hMOg0-T1gfdSETXAW0fayns4oCju2Q7QyxbM4u6lON0",
+  },
 };
 
  export default function RootLayout({
